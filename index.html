@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f0f0f">
+    <link rel="manifest" href="manifest.json">
+    <title>Keyboard TYPE</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            background-color: #0f0f0f; color: #ececec;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            overflow: hidden;
+        }
+        header { 
+            margin-top: 20px; font-size: 0.8rem; letter-spacing: 4px; 
+            color: #444; text-transform: uppercase; user-select: none;
+        }
+        #editor {
+            width: 85%; max-width: 900px; height: 85vh; margin-top: 20px;
+            border: none; outline: none; background: transparent;
+            color: #ececec; font-size: 1.25rem; line-height: 1.8;
+            resize: none; caret-color: #00ff41;
+        }
+        ::placeholder { color: #222; }
+    </style>
+</head>
+<body>
+
+    <header>Keyboard TYPE</header>
+    <textarea id="editor" placeholder="Start typing..."></textarea>
+
+    <script>
+        const editor = document.getElementById('editor');
+
+        // Load saved content
+        editor.value = localStorage.getItem('keyboard-type-content') || '';
+
+        // Save content on every keystroke
+        editor.addEventListener('input', () => {
+            localStorage.setItem('keyboard-type-content', editor.value);
+        });
+
+        // Register the Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker Active'))
+                    .catch(err => console.log('Registration Failed', err));
+            });
+        }
+    </script>
+</body>
+</html>
